@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;700&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #080816;
+  --bg-secondary: #0f0f28;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --accent: #6366f1;
+  --glass-hover-bg: rgba(255, 255, 255, 0.06);
+  --glass-hover-border: rgba(99, 102, 241, 0.3);
+  --glass-hover-shadow: rgba(99, 102, 241, 0.1);
+  --grid-color: rgba(255, 255, 255, 0.03);
+}
+
+:root.light {
+  --bg-primary: #f7f2e8;
+  --bg-secondary: #fffbf4;
+  --glass: rgba(55, 47, 42, 0.03);
+  --glass-border: rgba(55, 47, 42, 0.08);
+  --text-primary: #372f2a;
+  --text-secondary: #6d5f56;
+  --accent: #b45309;
+  --glass-hover-bg: rgba(55, 47, 42, 0.05);
+  --glass-hover-border: rgba(180, 83, 9, 0.3);
+  --glass-hover-shadow: rgba(180, 83, 9, 0.08);
+  --grid-color: rgba(180, 83, 9, 0.03);
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "Space Grotesk", monospace;
+  
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-glass: var(--glass);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: var(--accent);
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 8s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 20s linear infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 30s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.15); }
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+/* Base Styles */
+html, body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Subtle Backdrop and canvas beams in Light Mode */
+.light canvas {
+  opacity: 0.15 !important;
+  transition: opacity 0.5s ease;
+}
+.light .fixed canvas {
+  opacity: 0.15 !important;
+  transition: opacity 0.5s ease;
+}
+
+/* Lenis Smooth Scroll Configuration */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 120, 0.25);
+  border-radius: 4px;
+  border: 2px solid var(--bg-primary);
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Custom Premium Utilities */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-effect-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-effect-hover:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7), 0 0 20px 0px rgba(99, 102, 241, 0.1);
+  transform: translateY(-4px);
+}
+
+.glow-text {
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.glow-accent {
+  text-shadow: 0 0 25px rgba(99, 102, 241, 0.4);
+}
+
+/* Gradient Borders */
+.gradient-border-wrapper {
+  position: relative;
+  border-radius: 12px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2));
+  transition: background 0.4s ease;
+}
+
+.gradient-border-wrapper:hover {
+  background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+}
+
+.gradient-border-content {
+  background: #0f0f28;
+  border-radius: 11px;
+}
+
+/* Mask text animation classes for GSAP */
+.char-reveal-container {
+  overflow: hidden;
+  display: inline-block;
+}
+
+.char-reveal-char {
+  display: inline-block;
+  transform: translateY(100%);
+}
+
+/* Magnetic Element Target */
+.magnetic-btn {
+  display: inline-block;
+}
+
+/* Hide cursor on desktop if using custom cursor */
+@media (min-width: 1024px) {
+  .custom-cursor-active {
+    cursor: none;
+  }
+  .custom-cursor-active a, 
+  .custom-cursor-active button,
+  .custom-cursor-active [role="button"] {
+    cursor: none;
+  }
+}
