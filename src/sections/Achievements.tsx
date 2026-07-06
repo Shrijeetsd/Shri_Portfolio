@@ -6,7 +6,7 @@ import { Sparkles, Trophy, GitCommit, GraduationCap, Code } from 'lucide-react'
 function Counter({ value, duration = 2.5 }: { value: number; duration?: number }) {
   const [count, setCount] = useState(0)
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const inView = useInView(ref, { once: true, margin: '-20px' })
 
   useEffect(() => {
     if (!inView) return

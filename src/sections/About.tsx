@@ -6,7 +6,7 @@ import SpotlightCard from '../components/SpotlightCard'
 function StatCounter({ value, duration = 2 }: { value: number; duration?: number }) {
   const [count, setCount] = useState(0)
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-100px' })
+  const inView = useInView(ref, { once: true, margin: '-20px' })
 
   useEffect(() => {
     if (!inView) return
@@ -36,7 +36,7 @@ function StatCounter({ value, duration = 2 }: { value: number; duration?: number
 
 export default function About() {
   const cardContainerRef = useRef<HTMLDivElement>(null)
-  const inView = useInView(cardContainerRef, { once: true, margin: '-150px' })
+  const inView = useInView(cardContainerRef, { once: true, margin: '-20px' })
 
   return (
     <section

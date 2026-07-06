@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Laptop, ShoppingBag, Activity, Calendar, Heart, Sparkles, Code } from 'lucide-react'
 
@@ -42,6 +42,16 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, onOpenDetails }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 1024)
+    }
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
 
   // Motion values for tilt effect
   const x = useMotionValue(0)
@@ -56,7 +66,7 @@ export default function ProjectCard({ project, onOpenDetails }: ProjectCardProps
   const glareY = useTransform(y, [-0.5, 0.5], ['0%', '100%'])
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return
+    if (isMobile || !cardRef.current) return
     const rect = cardRef.current.getBoundingClientRect()
     
     // Relative coordinates between -0.5 and 0.5
@@ -78,16 +88,16 @@ export default function ProjectCard({ project, onOpenDetails }: ProjectCardProps
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
-        rotateX,
-        rotateY,
-        transformStyle: 'preserve-3d',
+        rotateX: isMobile ? 0 : rotateX,
+        rotateY: isMobile ? 0 : rotateY,
+        transformStyle: isMobile ? 'flat' as any : 'preserve-3d',
       }}
       className="group relative rounded-2xl glass-effect p-4 bg-white/2 hover:bg-white/5 border border-white/5 hover:border-accent/30 transition-colors duration-500 cursor-none flex flex-col justify-between h-full"
       onClick={() => onOpenDetails(project)}
       data-cursor-text="VIEW"
     >
       {/* 3D Inner Content */}
-      <div style={{ transform: 'translateZ(20px)' }} className="flex flex-col gap-4">
+      <div style={{ transform: isMobile ? 'none' : 'translateZ(20px)' }} className="flex flex-col gap-4">
         {/* Project Image Frame */}
         <div className="relative aspect-video rounded-xl overflow-hidden bg-bg-secondary border border-white/5">
           {/* Subtle background cover (image or gradient) */}
@@ -102,7 +112,7 @@ export default function ProjectCard({ project, onOpenDetails }: ProjectCardProps
           )}
           
           {/* Overlay Tech Name display inside the frame */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/45 backdrop-blur-xs group-hover:backdrop-blur-none transition-all duration-500">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/35 lg:bg-black/45 backdrop-blur-none lg:backdrop-blur-xs lg:group-hover:backdrop-blur-none transition-all duration-500">
             {(() => {
               const IconComponent = getProjectIcon(project.icon)
               return (
@@ -117,14 +127,16 @@ export default function ProjectCard({ project, onOpenDetails }: ProjectCardProps
           </div>
 
           {/* Glare Reflection overlay */}
-          <motion.div
-            className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_var(--glare-x)_var(--glare-y),rgba(255,255,255,0.12),transparent_50%)]"
-            style={{
-              // Setup custom parameters mapped to motion values
-              ['--glare-x' as any]: glareX,
-              ['--glare-y' as any]: glareY,
-            }}
-          />
+          {!isMobile && (
+            <motion.div
+              className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_var(--glare-x)_var(--glare-y),rgba(255,255,255,0.12),transparent_50%)]"
+              style={{
+                // Setup custom parameters mapped to motion values
+                ['--glare-x' as any]: glareX,
+                ['--glare-y' as any]: glareY,
+              }}
+            />
+          )}
         </div>
 
         {/* Info */}
