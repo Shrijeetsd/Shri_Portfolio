@@ -10,21 +10,34 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (!formState.name || !formState.email || !formState.message) return
 
     setIsSubmitting(true)
     
-    // Simulate API request dispatch
-    setTimeout(() => {
+    try {
+      const response = await fetch('https://formspree.io/f/xvzjypzd', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formState)
+      })
+
+      if (response.ok) {
+        setSubmitted(true)
+        setFormState({ name: '', email: '', message: '' })
+        setTimeout(() => setSubmitted(false), 5000)
+      } else {
+        alert('Oops! There was a problem submitting your form. Please try again.')
+      }
+    } catch {
+      alert('Oops! There was a problem submitting your form. Please try again.')
+    } finally {
       setIsSubmitting(false)
-      setSubmitted(true)
-      setFormState({ name: '', email: '', message: '' })
-      
-      // Clear success notification after 5 seconds
-      setTimeout(() => setSubmitted(false), 5000)
-    }, 1800)
+    }
   }
 
   return (
