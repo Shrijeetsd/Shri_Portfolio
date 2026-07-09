@@ -31,10 +31,14 @@ export default function Contact() {
         setFormState({ name: '', email: '', message: '' })
         setTimeout(() => setSubmitted(false), 5000)
       } else {
-        alert('Oops! There was a problem submitting your form. Please try again.')
+        const errorData = await response.json().catch(() => ({}));
+        console.error('Formspree error response:', errorData);
+        const errorMsg = errorData.error || (errorData.errors && errorData.errors.map((err: any) => err.message).join(', ')) || 'Please check your form settings.';
+        alert(`Oops! There was a problem submitting your form: ${errorMsg}`)
       }
-    } catch {
-      alert('Oops! There was a problem submitting your form. Please try again.')
+    } catch (err: any) {
+      console.error('Formspree submit exception:', err);
+      alert(`Oops! There was a problem submitting your form: ${err.message || 'Please try again.'}`)
     } finally {
       setIsSubmitting(false)
     }
